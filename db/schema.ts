@@ -48,13 +48,16 @@ export const spaStatusEnum = pgEnum('spa_status', [
 	'no_show',
 ]);
 
-export const tableResStatusEnum = pgEnum('table_res_status', [
-	'pending',
-	'confirmed',
-	'seated',
-	'completed',
-	'cancelled',
-]);
+export const tableResStatusEnum = pgEnum(
+	'table_res_status',
+	[
+		'pending',
+		'confirmed',
+		'seated',
+		'completed',
+		'cancelled',
+	],
+);
 
 export const staffRoleEnum = pgEnum('staff_role', [
 	'admin',
@@ -85,19 +88,15 @@ export const invoiceStatusEnum = pgEnum('invoice_status', [
 	'void',
 ]);
 
-export const transactionTypeEnum = pgEnum('transaction_type', [
-	'payment',
-	'refund',
-	'adjustment',
-	'deposit',
-]);
+export const transactionTypeEnum = pgEnum(
+	'transaction_type',
+	['payment', 'refund', 'adjustment', 'deposit'],
+);
 
-export const eventBookingStatusEnum = pgEnum('event_booking_status', [
-	'pending',
-	'confirmed',
-	'attended',
-	'cancelled',
-]);
+export const eventBookingStatusEnum = pgEnum(
+	'event_booking_status',
+	['pending', 'confirmed', 'attended', 'cancelled'],
+);
 
 export const rooms = pgTable(
 	'rooms',
@@ -110,13 +109,19 @@ export const rooms = pgTable(
 			precision: 10,
 			scale: 2,
 		}).notNull(),
-		status: roomStatusEnum('status').notNull().default('available'),
-		amenities: jsonb('amenities').$type<string[]>().default([]),
-		createdAt: timestamp('created_at', { withTimezone: true })
+		status: roomStatusEnum('status')
+			.notNull()
+			.default('available'),
+		amenities: jsonb('amenities')
+			.$type<string[]>()
+			.default([]),
+		createdAt: timestamp('created_at', {
+			withTimezone: true,
+		})
 			.defaultNow()
 			.notNull(),
 	},
-	(t) => [uniqueIndex('rooms_number_unique').on(t.number)]
+	(t) => [uniqueIndex('rooms_number_unique').on(t.number)],
 );
 
 export const hotelReservations = pgTable(
@@ -128,45 +133,84 @@ export const hotelReservations = pgTable(
 			.notNull(),
 		guestName: text('guest_name').notNull(),
 		guestEmail: text('guest_email').notNull(),
-		checkIn: timestamp('check_in', { withTimezone: true }).notNull(),
-		checkOut: timestamp('check_out', { withTimezone: true }).notNull(),
-		status: bookingStatusEnum('status').notNull().default('pending'),
-		totalAmount: numeric('total_amount', { precision: 12, scale: 2 }).notNull(),
+		checkIn: timestamp('check_in', {
+			withTimezone: true,
+		}).notNull(),
+		checkOut: timestamp('check_out', {
+			withTimezone: true,
+		}).notNull(),
+		status: bookingStatusEnum('status')
+			.notNull()
+			.default('pending'),
+		totalAmount: numeric('total_amount', {
+			precision: 12,
+			scale: 2,
+		}).notNull(),
 		notes: text('notes'),
-		createdAt: timestamp('created_at', { withTimezone: true })
+		createdAt: timestamp('created_at', {
+			withTimezone: true,
+		})
 			.defaultNow()
 			.notNull(),
 	},
-	(t) => [index('hotel_res_room_dates').on(t.roomId, t.checkIn, t.checkOut)]
+	(t) => [
+		index('hotel_res_room_dates').on(
+			t.roomId,
+			t.checkIn,
+			t.checkOut,
+		),
+	],
 );
 
-export const restaurantTables = pgTable('restaurant_tables', {
-	id: uuid('id').defaultRandom().primaryKey(),
-	label: text('label').notNull(),
-	capacity: integer('capacity').notNull(),
-	zone: text('zone').notNull().default('main'),
-	active: boolean('active').notNull().default(true),
-});
+export const restaurantTables = pgTable(
+	'restaurant_tables',
+	{
+		id: uuid('id').defaultRandom().primaryKey(),
+		label: text('label').notNull(),
+		capacity: integer('capacity').notNull(),
+		zone: text('zone').notNull().default('main'),
+		active: boolean('active').notNull().default(true),
+	},
+);
 
 export const tableReservations = pgTable(
 	'table_reservations',
 	{
 		id: uuid('id').defaultRandom().primaryKey(),
 		tableId: uuid('table_id')
-			.references(() => restaurantTables.id, { onDelete: 'cascade' })
+			.references(() => restaurantTables.id, {
+				onDelete: 'cascade',
+			})
 			.notNull(),
 		guestName: text('guest_name').notNull(),
 		partySize: integer('party_size').notNull(),
-		startAt: timestamp('start_at', { withTimezone: true }).notNull(),
-		endAt: timestamp('end_at', { withTimezone: true }).notNull(),
-		status: tableResStatusEnum('status').notNull().default('pending'),
+		startAt: timestamp('start_at', {
+			withTimezone: true,
+		}).notNull(),
+		endAt: timestamp('end_at', {
+			withTimezone: true,
+		}).notNull(),
+		status: tableResStatusEnum('status')
+			.notNull()
+			.default('pending'),
 		orderNotes: text('order_notes'),
-		orderSummary: jsonb('order_summary').$type<Record<string, unknown>>(),
-		createdAt: timestamp('created_at', { withTimezone: true })
+		orderSummary:
+			jsonb('order_summary').$type<
+				Record<string, unknown>
+			>(),
+		createdAt: timestamp('created_at', {
+			withTimezone: true,
+		})
 			.defaultNow()
 			.notNull(),
 	},
-	(t) => [index('table_res_table_time').on(t.tableId, t.startAt, t.endAt)]
+	(t) => [
+		index('table_res_table_time').on(
+			t.tableId,
+			t.startAt,
+			t.endAt,
+		),
+	],
 );
 
 export const cars = pgTable('cars', {
@@ -174,8 +218,13 @@ export const cars = pgTable('cars', {
 	make: text('make').notNull(),
 	model: text('model').notNull(),
 	year: integer('year').notNull(),
-	dailyRate: numeric('daily_rate', { precision: 10, scale: 2 }).notNull(),
-	status: carStatusEnum('status').notNull().default('available'),
+	dailyRate: numeric('daily_rate', {
+		precision: 10,
+		scale: 2,
+	}).notNull(),
+	status: carStatusEnum('status')
+		.notNull()
+		.default('available'),
 	color: text('color'),
 	licensePlate: text('license_plate'),
 });
@@ -189,15 +238,32 @@ export const carRentals = pgTable(
 			.notNull(),
 		guestName: text('guest_name').notNull(),
 		guestEmail: text('guest_email'),
-		startAt: timestamp('start_at', { withTimezone: true }).notNull(),
-		endAt: timestamp('end_at', { withTimezone: true }).notNull(),
-		status: rentalStatusEnum('status').notNull().default('pending'),
-		totalAmount: numeric('total_amount', { precision: 12, scale: 2 }).notNull(),
-		createdAt: timestamp('created_at', { withTimezone: true })
+		startAt: timestamp('start_at', {
+			withTimezone: true,
+		}).notNull(),
+		endAt: timestamp('end_at', {
+			withTimezone: true,
+		}).notNull(),
+		status: rentalStatusEnum('status')
+			.notNull()
+			.default('pending'),
+		totalAmount: numeric('total_amount', {
+			precision: 12,
+			scale: 2,
+		}).notNull(),
+		createdAt: timestamp('created_at', {
+			withTimezone: true,
+		})
 			.defaultNow()
 			.notNull(),
 	},
-	(t) => [index('car_rentals_car_dates').on(t.carId, t.startAt, t.endAt)]
+	(t) => [
+		index('car_rentals_car_dates').on(
+			t.carId,
+			t.startAt,
+			t.endAt,
+		),
+	],
 );
 
 export const staff = pgTable(
@@ -210,11 +276,13 @@ export const staff = pgTable(
 		role: staffRoleEnum('role').notNull().default('staff'),
 		department: text('department').notNull(),
 		active: boolean('active').notNull().default(true),
-		createdAt: timestamp('created_at', { withTimezone: true })
+		createdAt: timestamp('created_at', {
+			withTimezone: true,
+		})
 			.defaultNow()
 			.notNull(),
 	},
-	(t) => [uniqueIndex('staff_email_unique').on(t.email)]
+	(t) => [uniqueIndex('staff_email_unique').on(t.email)],
 );
 
 export const spaAppointments = pgTable(
@@ -226,15 +294,23 @@ export const spaAppointments = pgTable(
 		staffId: uuid('staff_id').references(() => staff.id, {
 			onDelete: 'set null',
 		}),
-		startAt: timestamp('start_at', { withTimezone: true }).notNull(),
-		durationMinutes: integer('duration_minutes').notNull().default(60),
-		status: spaStatusEnum('status').notNull().default('scheduled'),
+		startAt: timestamp('start_at', {
+			withTimezone: true,
+		}).notNull(),
+		durationMinutes: integer('duration_minutes')
+			.notNull()
+			.default(60),
+		status: spaStatusEnum('status')
+			.notNull()
+			.default('scheduled'),
 		notes: text('notes'),
-		createdAt: timestamp('created_at', { withTimezone: true })
+		createdAt: timestamp('created_at', {
+			withTimezone: true,
+		})
 			.defaultNow()
 			.notNull(),
 	},
-	(t) => [index('spa_start').on(t.startAt)]
+	(t) => [index('spa_start').on(t.startAt)],
 );
 
 export const wines = pgTable('wines', {
@@ -254,10 +330,17 @@ export const wineEvents = pgTable('wine_events', {
 	id: uuid('id').defaultRandom().primaryKey(),
 	title: text('title').notNull(),
 	description: text('description'),
-	startsAt: timestamp('starts_at', { withTimezone: true }).notNull(),
-	endsAt: timestamp('ends_at', { withTimezone: true }).notNull(),
+	startsAt: timestamp('starts_at', {
+		withTimezone: true,
+	}).notNull(),
+	endsAt: timestamp('ends_at', {
+		withTimezone: true,
+	}).notNull(),
 	capacity: integer('capacity').notNull(),
-	pricePerGuest: numeric('price_per_guest', { precision: 10, scale: 2 })
+	pricePerGuest: numeric('price_per_guest', {
+		precision: 10,
+		scale: 2,
+	})
 		.notNull()
 		.default('0'),
 });
@@ -267,16 +350,22 @@ export const eventBookings = pgTable(
 	{
 		id: uuid('id').defaultRandom().primaryKey(),
 		wineEventId: uuid('wine_event_id')
-			.references(() => wineEvents.id, { onDelete: 'cascade' })
+			.references(() => wineEvents.id, {
+				onDelete: 'cascade',
+			})
 			.notNull(),
 		guestName: text('guest_name').notNull(),
 		partySize: integer('party_size').notNull().default(1),
-		status: eventBookingStatusEnum('status').notNull().default('pending'),
-		createdAt: timestamp('created_at', { withTimezone: true })
+		status: eventBookingStatusEnum('status')
+			.notNull()
+			.default('pending'),
+		createdAt: timestamp('created_at', {
+			withTimezone: true,
+		})
 			.defaultNow()
 			.notNull(),
 	},
-	(t) => [index('event_bookings_event').on(t.wineEventId)]
+	(t) => [index('event_bookings_event').on(t.wineEventId)],
 );
 
 export const staffShifts = pgTable(
@@ -290,7 +379,7 @@ export const staffShifts = pgTable(
 		startTime: text('start_time').notNull(),
 		endTime: text('end_time').notNull(),
 	},
-	(t) => [index('staff_shifts_staff').on(t.staffId)]
+	(t) => [index('staff_shifts_staff').on(t.staffId)],
 );
 
 export const tasks = pgTable(
@@ -299,17 +388,26 @@ export const tasks = pgTable(
 		id: uuid('id').defaultRandom().primaryKey(),
 		title: text('title').notNull(),
 		description: text('description'),
-		assigneeId: uuid('assignee_id').references(() => staff.id, {
-			onDelete: 'set null',
-		}),
-		status: taskStatusEnum('status').notNull().default('todo'),
-		priority: taskPriorityEnum('priority').notNull().default('medium'),
+		assigneeId: uuid('assignee_id').references(
+			() => staff.id,
+			{
+				onDelete: 'set null',
+			},
+		),
+		status: taskStatusEnum('status')
+			.notNull()
+			.default('todo'),
+		priority: taskPriorityEnum('priority')
+			.notNull()
+			.default('medium'),
 		dueDate: timestamp('due_date', { withTimezone: true }),
-		createdAt: timestamp('created_at', { withTimezone: true })
+		createdAt: timestamp('created_at', {
+			withTimezone: true,
+		})
 			.defaultNow()
 			.notNull(),
 	},
-	(t) => [index('tasks_status').on(t.status)]
+	(t) => [index('tasks_status').on(t.status)],
 );
 
 export const transactions = pgTable(
@@ -317,16 +415,21 @@ export const transactions = pgTable(
 	{
 		id: uuid('id').defaultRandom().primaryKey(),
 		type: transactionTypeEnum('type').notNull(),
-		amount: numeric('amount', { precision: 12, scale: 2 }).notNull(),
+		amount: numeric('amount', {
+			precision: 12,
+			scale: 2,
+		}).notNull(),
 		category: text('category').notNull(),
 		description: text('description'),
 		referenceType: text('reference_type'),
 		referenceId: uuid('reference_id'),
-		createdAt: timestamp('created_at', { withTimezone: true })
+		createdAt: timestamp('created_at', {
+			withTimezone: true,
+		})
 			.defaultNow()
 			.notNull(),
 	},
-	(t) => [index('transactions_created').on(t.createdAt)]
+	(t) => [index('transactions_created').on(t.createdAt)],
 );
 
 export const invoices = pgTable(
@@ -339,22 +442,41 @@ export const invoices = pgTable(
 		lineItems: jsonb('line_items')
 			.$type<{ description: string; amount: string }[]>()
 			.notNull(),
-		subtotal: numeric('subtotal', { precision: 12, scale: 2 }).notNull(),
-		tax: numeric('tax', { precision: 12, scale: 2 }).notNull().default('0'),
-		total: numeric('total', { precision: 12, scale: 2 }).notNull(),
-		status: invoiceStatusEnum('status').notNull().default('draft'),
+		subtotal: numeric('subtotal', {
+			precision: 12,
+			scale: 2,
+		}).notNull(),
+		tax: numeric('tax', { precision: 12, scale: 2 })
+			.notNull()
+			.default('0'),
+		total: numeric('total', {
+			precision: 12,
+			scale: 2,
+		}).notNull(),
+		status: invoiceStatusEnum('status')
+			.notNull()
+			.default('draft'),
 		dueDate: timestamp('due_date', { withTimezone: true }),
 		paidAt: timestamp('paid_at', { withTimezone: true }),
-		createdAt: timestamp('created_at', { withTimezone: true })
+		createdAt: timestamp('created_at', {
+			withTimezone: true,
+		})
 			.defaultNow()
 			.notNull(),
 	},
-	(t) => [uniqueIndex('invoice_number_unique').on(t.invoiceNumber)]
+	(t) => [
+		uniqueIndex('invoice_number_unique').on(
+			t.invoiceNumber,
+		),
+	],
 );
 
-export const roomsRelations = relations(rooms, ({ many }) => ({
-	reservations: many(hotelReservations),
-}));
+export const roomsRelations = relations(
+	rooms,
+	({ many }) => ({
+		reservations: many(hotelReservations),
+	}),
+);
 
 export const hotelReservationsRelations = relations(
 	hotelReservations,
@@ -363,14 +485,14 @@ export const hotelReservationsRelations = relations(
 			fields: [hotelReservations.roomId],
 			references: [rooms.id],
 		}),
-	})
+	}),
 );
 
 export const restaurantTablesRelations = relations(
 	restaurantTables,
 	({ many }) => ({
 		reservations: many(tableReservations),
-	})
+	}),
 );
 
 export const tableReservationsRelations = relations(
@@ -380,25 +502,34 @@ export const tableReservationsRelations = relations(
 			fields: [tableReservations.tableId],
 			references: [restaurantTables.id],
 		}),
-	})
+	}),
 );
 
-export const carsRelations = relations(cars, ({ many }) => ({
-	rentals: many(carRentals),
-}));
-
-export const carRentalsRelations = relations(carRentals, ({ one }) => ({
-	car: one(cars, {
-		fields: [carRentals.carId],
-		references: [cars.id],
+export const carsRelations = relations(
+	cars,
+	({ many }) => ({
+		rentals: many(carRentals),
 	}),
-}));
+);
 
-export const staffRelations = relations(staff, ({ many }) => ({
-	spaAppointments: many(spaAppointments),
-	tasks: many(tasks),
-	shifts: many(staffShifts),
-}));
+export const carRentalsRelations = relations(
+	carRentals,
+	({ one }) => ({
+		car: one(cars, {
+			fields: [carRentals.carId],
+			references: [cars.id],
+		}),
+	}),
+);
+
+export const staffRelations = relations(
+	staff,
+	({ many }) => ({
+		spaAppointments: many(spaAppointments),
+		tasks: many(tasks),
+		shifts: many(staffShifts),
+	}),
+);
 
 export const spaAppointmentsRelations = relations(
 	spaAppointments,
@@ -407,23 +538,32 @@ export const spaAppointmentsRelations = relations(
 			fields: [spaAppointments.staffId],
 			references: [staff.id],
 		}),
-	})
+	}),
 );
 
-export const wineEventsRelations = relations(wineEvents, ({ many }) => ({
-	bookings: many(eventBookings),
-}));
-
-export const eventBookingsRelations = relations(eventBookings, ({ one }) => ({
-	event: one(wineEvents, {
-		fields: [eventBookings.wineEventId],
-		references: [wineEvents.id],
+export const wineEventsRelations = relations(
+	wineEvents,
+	({ many }) => ({
+		bookings: many(eventBookings),
 	}),
-}));
+);
 
-export const tasksRelations = relations(tasks, ({ one }) => ({
-	assignee: one(staff, {
-		fields: [tasks.assigneeId],
-		references: [staff.id],
+export const eventBookingsRelations = relations(
+	eventBookings,
+	({ one }) => ({
+		event: one(wineEvents, {
+			fields: [eventBookings.wineEventId],
+			references: [wineEvents.id],
+		}),
 	}),
-}));
+);
+
+export const tasksRelations = relations(
+	tasks,
+	({ one }) => ({
+		assignee: one(staff, {
+			fields: [tasks.assigneeId],
+			references: [staff.id],
+		}),
+	}),
+);

@@ -17,7 +17,10 @@ export async function POST(req: Request) {
 		const json = await req.json().catch(() => null);
 		const parsed = bodySchema.safeParse(json);
 		if (!parsed.success) {
-			return NextResponse.json({ error: 'Invalid body' }, { status: 400 });
+			return NextResponse.json(
+				{ error: 'Invalid body' },
+				{ status: 400 },
+			);
 		}
 		const { email, password } = parsed.data;
 
@@ -30,15 +33,18 @@ export async function POST(req: Request) {
 		if (!row || !row.active) {
 			return NextResponse.json(
 				{ error: 'Invalid credentials' },
-				{ status: 401 }
+				{ status: 401 },
 			);
 		}
 
-		const ok = bcrypt.compareSync(password, row.passwordHash);
+		const ok = bcrypt.compareSync(
+			password,
+			row.passwordHash,
+		);
 		if (!ok) {
 			return NextResponse.json(
 				{ error: 'Invalid credentials' },
-				{ status: 401 }
+				{ status: 401 },
 			);
 		}
 
@@ -50,7 +56,12 @@ export async function POST(req: Request) {
 		});
 
 		const res = NextResponse.json({
-			user: { id: row.id, email: row.email, name: row.name, role: row.role },
+			user: {
+				id: row.id,
+				email: row.email,
+				name: row.name,
+				role: row.role,
+			},
 		});
 		res.cookies.set(SESSION_COOKIE, token, {
 			httpOnly: true,
@@ -67,7 +78,7 @@ export async function POST(req: Request) {
 				error:
 					'Server error. Check DATABASE_URL and that the database is migrated and seeded.',
 			},
-			{ status: 500 }
+			{ status: 500 },
 		);
 	}
 }

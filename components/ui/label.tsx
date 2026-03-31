@@ -12,7 +12,7 @@ export function Label({
 		<LabelPrimitive.Root
 			className={cn(
 				'text-sm font-medium text-zinc-700 dark:text-zinc-300',
-				className
+				className,
 			)}
 			{...props}
 		/>

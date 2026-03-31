@@ -1280,7 +1280,12 @@
 		"public.event_booking_status": {
 			"name": "event_booking_status",
 			"schema": "public",
-			"values": ["pending", "confirmed", "attended", "cancelled"]
+			"values": [
+				"pending",
+				"confirmed",
+				"attended",
+				"cancelled"
+			]
 		},
 		"public.invoice_status": {
 			"name": "invoice_status",
@@ -1290,7 +1295,12 @@
 		"public.rental_status": {
 			"name": "rental_status",
 			"schema": "public",
-			"values": ["pending", "active", "completed", "cancelled"]
+			"values": [
+				"pending",
+				"active",
+				"completed",
+				"cancelled"
+			]
 		},
 		"public.room_status": {
 			"name": "room_status",
@@ -1316,7 +1326,13 @@
 		"public.table_res_status": {
 			"name": "table_res_status",
 			"schema": "public",
-			"values": ["pending", "confirmed", "seated", "completed", "cancelled"]
+			"values": [
+				"pending",
+				"confirmed",
+				"seated",
+				"completed",
+				"cancelled"
+			]
 		},
 		"public.task_priority": {
 			"name": "task_priority",
@@ -1331,7 +1347,12 @@
 		"public.transaction_type": {
 			"name": "transaction_type",
 			"schema": "public",
-			"values": ["payment", "refund", "adjustment", "deposit"]
+			"values": [
+				"payment",
+				"refund",
+				"adjustment",
+				"deposit"
+			]
 		}
 	},
 	"schemas": {},

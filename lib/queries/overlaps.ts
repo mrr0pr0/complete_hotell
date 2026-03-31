@@ -11,13 +11,13 @@ export async function hasHotelOverlap(
 	roomId: string,
 	checkIn: Date,
 	checkOut: Date,
-	excludeId?: string
+	excludeId?: string,
 ) {
 	const base = and(
 		eq(hotelReservations.roomId, roomId),
 		ne(hotelReservations.status, 'cancelled'),
 		lt(hotelReservations.checkIn, checkOut),
-		gt(hotelReservations.checkOut, checkIn)
+		gt(hotelReservations.checkOut, checkIn),
 	);
 	const q = excludeId
 		? and(base, not(eq(hotelReservations.id, excludeId)))
@@ -34,15 +34,17 @@ export async function hasCarRentalOverlap(
 	carId: string,
 	startAt: Date,
 	endAt: Date,
-	excludeId?: string
+	excludeId?: string,
 ) {
 	const base = and(
 		eq(carRentals.carId, carId),
 		ne(carRentals.status, 'cancelled'),
 		lt(carRentals.startAt, endAt),
-		gt(carRentals.endAt, startAt)
+		gt(carRentals.endAt, startAt),
 	);
-	const q = excludeId ? and(base, not(eq(carRentals.id, excludeId))) : base;
+	const q = excludeId
+		? and(base, not(eq(carRentals.id, excludeId)))
+		: base;
 	const rows = await db
 		.select({ id: carRentals.id })
 		.from(carRentals)
@@ -55,13 +57,13 @@ export async function hasTableOverlap(
 	tableId: string,
 	startAt: Date,
 	endAt: Date,
-	excludeId?: string
+	excludeId?: string,
 ) {
 	const base = and(
 		eq(tableReservations.tableId, tableId),
 		ne(tableReservations.status, 'cancelled'),
 		lt(tableReservations.startAt, endAt),
-		gt(tableReservations.endAt, startAt)
+		gt(tableReservations.endAt, startAt),
 	);
 	const q = excludeId
 		? and(base, not(eq(tableReservations.id, excludeId)))
@@ -81,7 +83,7 @@ function spaEnd(start: Date, minutes: number) {
 export async function hasSpaOverlap(
 	startAt: Date,
 	endAt: Date,
-	excludeId?: string
+	excludeId?: string,
 ) {
 	const candidates = await db
 		.select()
@@ -89,8 +91,8 @@ export async function hasSpaOverlap(
 		.where(
 			and(
 				ne(spaAppointments.status, 'cancelled'),
-				lt(spaAppointments.startAt, endAt)
-			)
+				lt(spaAppointments.startAt, endAt),
+			),
 		);
 	return candidates.some((r) => {
 		if (excludeId && r.id === excludeId) return false;

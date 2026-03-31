@@ -2,7 +2,11 @@ import { SignJWT, jwtVerify } from 'jose';
 import { cookies } from 'next/headers';
 import { SESSION_COOKIE } from './constants';
 
-export type StaffRole = 'admin' | 'manager' | 'staff' | 'finance';
+export type StaffRole =
+	| 'admin'
+	| 'manager'
+	| 'staff'
+	| 'finance';
 
 export type SessionPayload = {
 	sub: string;
@@ -16,7 +20,9 @@ import { getAuthSecretBytes } from './secret';
 
 const getSecret = () => getAuthSecretBytes();
 
-export async function createSessionToken(payload: Omit<SessionPayload, 'exp'>) {
+export async function createSessionToken(
+	payload: Omit<SessionPayload, 'exp'>,
+) {
 	return new SignJWT({ ...payload })
 		.setProtectedHeader({ alg: 'HS256' })
 		.setSubject(payload.sub)
@@ -26,7 +32,7 @@ export async function createSessionToken(payload: Omit<SessionPayload, 'exp'>) {
 }
 
 export async function verifySessionToken(
-	token: string
+	token: string,
 ): Promise<SessionPayload | null> {
 	try {
 		const { payload } = await jwtVerify(token, getSecret());

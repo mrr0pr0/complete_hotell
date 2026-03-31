@@ -30,7 +30,8 @@ const sql = neon(url);
 const db = drizzle(sql);
 
 const hash = (p: string) => bcrypt.hashSync(p, 10);
-const DEMO_PW = process.env.DEMO_ADMIN_PASSWORD ?? 'demo123';
+const DEMO_PW =
+	process.env.DEMO_ADMIN_PASSWORD ?? 'demo123';
 
 async function main() {
 	console.log('Seeding…');
@@ -109,7 +110,11 @@ async function main() {
 		'Penthouse',
 		'Classic Double',
 	];
-	const statuses = ['available', 'occupied', 'maintenance'] as const;
+	const statuses = [
+		'available',
+		'occupied',
+		'maintenance',
+	] as const;
 	const roomIns = [];
 	for (let i = 1; i <= 23; i++) {
 		const price = 120 + Math.floor(Math.random() * 331);
@@ -122,10 +127,14 @@ async function main() {
 			amenities: ['Wi‑Fi', 'Nespresso', 'Smart TV'],
 		});
 	}
-	const roomRows = await db.insert(rooms).values(roomIns).returning();
+	const roomRows = await db
+		.insert(rooms)
+		.values(roomIns)
+		.returning();
 
 	const now = new Date();
-	const addDays = (d: Date, n: number) => new Date(d.getTime() + n * 86400000);
+	const addDays = (d: Date, n: number) =>
+		new Date(d.getTime() + n * 86400000);
 
 	const guestFirst = [
 		'William',
@@ -169,7 +178,9 @@ async function main() {
 			checkOut,
 			status: st,
 			totalAmount: String(
-				Number(r.pricePerNight) * (2 + (i % 3)) * (st === 'cancelled' ? 0.5 : 1)
+				Number(r.pricePerNight) *
+					(2 + (i % 3)) *
+					(st === 'cancelled' ? 0.5 : 1),
 			),
 			notes: i % 4 === 0 ? 'Late checkout requested' : null,
 		});
@@ -180,7 +191,12 @@ async function main() {
 		tableIns.push({
 			label: `T-${t}`,
 			capacity: 2 + (t % 5),
-			zone: t % 3 === 0 ? 'terrace' : t % 2 === 0 ? 'lounge' : 'main',
+			zone:
+				t % 3 === 0
+					? 'terrace'
+					: t % 2 === 0
+						? 'lounge'
+						: 'main',
 		});
 	}
 	const tableRows = await db
@@ -200,12 +216,22 @@ async function main() {
 			startAt: start,
 			endAt: end,
 			status: (
-				['pending', 'confirmed', 'seated', 'completed', 'cancelled'] as const
+				[
+					'pending',
+					'confirmed',
+					'seated',
+					'completed',
+					'cancelled',
+				] as const
 			)[i % 5]!,
-			orderNotes: i % 3 === 0 ? 'Allergies: shellfish' : null,
+			orderNotes:
+				i % 3 === 0 ? 'Allergies: shellfish' : null,
 			orderSummary:
 				i % 2 === 0
-					? { courses: ['amuse', 'main', 'dessert'], winePairing: true }
+					? {
+							courses: ['amuse', 'main', 'dessert'],
+							winePairing: true,
+						}
 					: { starter: 'Tuna tartare' },
 		});
 	}
@@ -221,7 +247,11 @@ async function main() {
 		['Bentley', 'Flying Spur', 2023],
 		['Rolls-Royce', 'Ghost', 2024],
 	];
-	const carStatuses = ['available', 'rented', 'maintenance'] as const;
+	const carStatuses = [
+		'available',
+		'rented',
+		'maintenance',
+	] as const;
 	const carRows = await db
 		.insert(cars)
 		.values(
@@ -233,7 +263,7 @@ async function main() {
 				status: carStatuses[i % 3]!,
 				color: ['Black', 'Silver', 'Pearl White'][i % 3]!,
 				licensePlate: `HG-${100 + i}`,
-			}))
+			})),
 		)
 		.returning();
 
@@ -247,39 +277,88 @@ async function main() {
 			guestEmail: `drive${i}@email.com`,
 			startAt: start,
 			endAt: end,
-			status: (['pending', 'active', 'completed', 'cancelled'] as const)[
-				i % 4
-			]!,
+			status: (
+				[
+					'pending',
+					'active',
+					'completed',
+					'cancelled',
+				] as const
+			)[i % 4]!,
 			totalAmount: String(180 * (2 + (i % 3))),
 		});
 	}
 
 	const wineData = [
-		['Dom Pérignon', 'Champagne', 2012, 320, 24, 'Sparkling'],
+		[
+			'Dom Pérignon',
+			'Champagne',
+			2012,
+			320,
+			24,
+			'Sparkling',
+		],
 		['Screaming Eagle', 'Napa Valley', 2018, 850, 6, 'Red'],
 		['Opus One', 'Napa Valley', 2019, 420, 12, 'Red'],
 		['Château Margaux', 'Bordeaux', 2015, 680, 8, 'Red'],
-		['Krug Grande Cuvée', 'Champagne', null, 280, 18, 'Sparkling'],
-		['Penfolds Grange', 'South Australia', 2017, 750, 5, 'Red'],
+		[
+			'Krug Grande Cuvée',
+			'Champagne',
+			null,
+			280,
+			18,
+			'Sparkling',
+		],
+		[
+			'Penfolds Grange',
+			'South Australia',
+			2017,
+			750,
+			5,
+			'Red',
+		],
 		['Sassicaia', 'Tuscany', 2019, 290, 14, 'Red'],
 		['Cloudy Bay', 'Marlborough', 2023, 42, 40, 'White'],
 		['Kistler Chardonnay', 'Sonoma', 2021, 95, 20, 'White'],
-		['Vega Sicilia Único', 'Ribera del Duero', 2010, 520, 4, 'Red'],
-		['Salon Blanc de Blancs', 'Champagne', 2012, 480, 7, 'Sparkling'],
+		[
+			'Vega Sicilia Único',
+			'Ribera del Duero',
+			2010,
+			520,
+			4,
+			'Red',
+		],
+		[
+			'Salon Blanc de Blancs',
+			'Champagne',
+			2012,
+			480,
+			7,
+			'Sparkling',
+		],
 		['Harlan Estate', 'Napa Valley', 2016, 980, 3, 'Red'],
 	];
 
 	const wineRows = await db
 		.insert(wines)
 		.values(
-			wineData.map(([name, region, vintage, price, stock, category]) => ({
-				name: name as string,
-				region: region as string,
-				vintage: vintage as number | null,
-				pricePerBottle: String(price),
-				stock: stock as number,
-				category: category as string,
-			}))
+			wineData.map(
+				([
+					name,
+					region,
+					vintage,
+					price,
+					stock,
+					category,
+				]) => ({
+					name: name as string,
+					region: region as string,
+					vintage: vintage as number | null,
+					pricePerBottle: String(price),
+					stock: stock as number,
+					category: category as string,
+				}),
+			),
 		)
 		.returning();
 
@@ -308,9 +387,14 @@ async function main() {
 			wineEventId: ev.id,
 			guestName: `${guestFirst[i % 8]} ${guestLast[i % 8]}`,
 			partySize: 1 + (i % 4),
-			status: (['pending', 'confirmed', 'attended', 'cancelled'] as const)[
-				i % 4
-			]!,
+			status: (
+				[
+					'pending',
+					'confirmed',
+					'attended',
+					'cancelled',
+				] as const
+			)[i % 4]!,
 		});
 	}
 
@@ -356,25 +440,46 @@ async function main() {
 	}
 
 	const taskAssignees = allStaffIds;
-	const taskStatuses = ['todo', 'in_progress', 'review', 'done'] as const;
+	const taskStatuses = [
+		'todo',
+		'in_progress',
+		'review',
+		'done',
+	] as const;
 	for (let i = 0; i < 20; i++) {
 		await db.insert(tasks).values({
 			title: `Task ${i + 1}: ${['Inventory', 'VIP prep', 'Audit', 'Training'][i % 4]}`,
 			description: 'Standard operations checklist item.',
 			assigneeId: taskAssignees[i % taskAssignees.length]!,
 			status: taskStatuses[i % 4]!,
-			priority: (['low', 'medium', 'high', 'urgent'] as const)[i % 4]!,
+			priority: (
+				['low', 'medium', 'high', 'urgent'] as const
+			)[i % 4]!,
 			dueDate: addDays(now, (i % 14) - 3),
 		});
 	}
 
 	for (let i = 0; i < 25; i++) {
 		await db.insert(transactions).values({
-			type: (['payment', 'refund', 'adjustment', 'deposit'] as const)[i % 4]!,
+			type: (
+				[
+					'payment',
+					'refund',
+					'adjustment',
+					'deposit',
+				] as const
+			)[i % 4]!,
 			amount: String(50 + i * 37),
-			category: ['rooms', 'spa', 'dining', 'events', 'cars'][i % 5]!,
+			category: [
+				'rooms',
+				'spa',
+				'dining',
+				'events',
+				'cars',
+			][i % 5]!,
 			description: `Transaction ref #${1000 + i}`,
-			referenceType: i % 3 === 0 ? 'hotel_reservation' : null,
+			referenceType:
+				i % 3 === 0 ? 'hotel_reservation' : null,
 			referenceId: null,
 		});
 	}
@@ -392,14 +497,25 @@ async function main() {
 			subtotal: '1350.00',
 			tax: '108.00',
 			total: '1458.00',
-			status: (['draft', 'sent', 'paid', 'overdue', 'void'] as const)[i % 5]!,
+			status: (
+				[
+					'draft',
+					'sent',
+					'paid',
+					'overdue',
+					'void',
+				] as const
+			)[i % 5]!,
 			dueDate: addDays(now, 7 + i),
 			paidAt: i % 3 === 0 ? addDays(now, -1) : null,
 		});
 	}
 
 	console.log('Seed complete.');
-	console.log('Login with admin@hospitality.group /', DEMO_PW);
+	console.log(
+		'Login with admin@hospitality.group /',
+		DEMO_PW,
+	);
 }
 
 main().catch((e) => {

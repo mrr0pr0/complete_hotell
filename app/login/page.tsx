@@ -4,16 +4,25 @@ import * as React from 'react';
 import { useRouter } from 'next/navigation';
 import { motion } from 'framer-motion';
 import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import {
+	Card,
+	CardContent,
+	CardHeader,
+	CardTitle,
+} from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { HouseIcon } from 'lucide-react';
 
 export default function LoginPage() {
 	const router = useRouter();
-	const [email, setEmail] = React.useState('admin@hospitality.group');
+	const [email, setEmail] = React.useState(
+		'admin@hospitality.group',
+	);
 	const [password, setPassword] = React.useState('');
-	const [error, setError] = React.useState<string | null>(null);
+	const [error, setError] = React.useState<string | null>(
+		null,
+	);
 	const [loading, setLoading] = React.useState(false);
 
 	async function onSubmit(e: React.FormEvent) {
@@ -27,7 +36,9 @@ export default function LoginPage() {
 				credentials: 'same-origin',
 				body: JSON.stringify({ email, password }),
 			});
-			const data = (await res.json().catch(() => ({}))) as { error?: string };
+			const data = (await res.json().catch(() => ({}))) as {
+				error?: string;
+			};
 			if (!res.ok) {
 				setError(data.error ?? 'Login failed');
 				return;
@@ -54,7 +65,9 @@ export default function LoginPage() {
 							</span>
 							<div>
 								<CardTitle>Partres of hotell</CardTitle>
-								<p className="text-sm text-zinc-500">Sign in to continue</p>
+								<p className="text-sm text-zinc-500">
+									Sign in to continue
+								</p>
 							</div>
 						</div>
 					</CardHeader>
@@ -78,7 +91,9 @@ export default function LoginPage() {
 									type="password"
 									autoComplete="current-password"
 									value={password}
-									onChange={(e) => setPassword(e.target.value)}
+									onChange={(e) =>
+										setPassword(e.target.value)
+									}
 									required
 								/>
 							</div>
@@ -87,11 +102,16 @@ export default function LoginPage() {
 									{error}
 								</p>
 							)}
-							<Button type="submit" className="w-full" disabled={loading}>
+							<Button
+								type="submit"
+								className="w-full"
+								disabled={loading}
+							>
 								{loading ? 'Signing in...' : 'Sign in'}
 							</Button>
 							<p className="text-center text-xs text-zinc-500">
-								Demo seed: admin@hospitality.group / your DEMO_ADMIN_PASSWORD
+								Demo seed: admin@hospitality.group / your
+								DEMO_ADMIN_PASSWORD
 							</p>
 						</form>
 					</CardContent>

@@ -10,7 +10,9 @@ const postSchema = z.object({
 	model: z.string().min(1),
 	year: z.number().int(),
 	dailyRate: z.union([z.string(), z.number()]),
-	status: z.enum(['available', 'rented', 'maintenance']).optional(),
+	status: z
+		.enum(['available', 'rented', 'maintenance'])
+		.optional(),
 	color: z.string().optional(),
 	licensePlate: z.string().optional(),
 });
@@ -21,13 +23,23 @@ export async function GET(req: Request) {
 	void session;
 	const { searchParams } = new URL(req.url);
 	const status = searchParams.get('status');
-	const allowed = ['available', 'rented', 'maintenance'] as const;
+	const allowed = [
+		'available',
+		'rented',
+		'maintenance',
+	] as const;
 	const list =
-		status && (allowed as readonly string[]).includes(status)
+		status &&
+		(allowed as readonly string[]).includes(status)
 			? await db
 					.select()
 					.from(cars)
-					.where(eq(cars.status, status as (typeof allowed)[number]))
+					.where(
+						eq(
+							cars.status,
+							status as (typeof allowed)[number],
+						),
+					)
 			: await db.select().from(cars);
 	return NextResponse.json({ cars: list });
 }
@@ -41,7 +53,7 @@ export async function POST(req: Request) {
 	if (!parsed.success) {
 		return NextResponse.json(
 			{ error: parsed.error.flatten() },
-			{ status: 400 }
+			{ status: 400 },
 		);
 	}
 	const b = parsed.data;

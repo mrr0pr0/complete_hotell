@@ -27,7 +27,7 @@ export async function GET() {
 		.select({ count: sql<number>`count(*)::int` })
 		.from(hotelReservations)
 		.where(
-			sql`${hotelReservations.status} in ('confirmed','checked_in','pending')`
+			sql`${hotelReservations.status} in ('confirmed','checked_in','pending')`,
 		);
 
 	const [revenueRow] = await db
@@ -36,7 +36,7 @@ export async function GET() {
 		})
 		.from(transactions)
 		.where(
-			sql`${transactions.type} = 'payment' and ${transactions.createdAt} >= ${thirtyDaysAgo}`
+			sql`${transactions.type} = 'payment' and ${transactions.createdAt} >= ${thirtyDaysAgo}`,
 		);
 
 	const revenueByDay = await db
@@ -46,10 +46,14 @@ export async function GET() {
 		})
 		.from(transactions)
 		.where(
-			sql`${transactions.type} = 'payment' and ${transactions.createdAt} >= ${thirtyDaysAgo}`
+			sql`${transactions.type} = 'payment' and ${transactions.createdAt} >= ${thirtyDaysAgo}`,
 		)
-		.groupBy(sql`date_trunc('day', ${transactions.createdAt})`)
-		.orderBy(sql`date_trunc('day', ${transactions.createdAt})`);
+		.groupBy(
+			sql`date_trunc('day', ${transactions.createdAt})`,
+		)
+		.orderBy(
+			sql`date_trunc('day', ${transactions.createdAt})`,
+		);
 
 	const recentActivity = await db
 		.select({
@@ -66,7 +70,10 @@ export async function GET() {
 		.select({ count: sql<number>`count(*)::int` })
 		.from(spaAppointments)
 		.where(
-			gte(spaAppointments.startAt, new Date(new Date().setHours(0, 0, 0, 0)))
+			gte(
+				spaAppointments.startAt,
+				new Date(new Date().setHours(0, 0, 0, 0)),
+			),
 		);
 
 	const [rentalsActive] = await db
