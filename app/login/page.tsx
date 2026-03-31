@@ -39,7 +39,7 @@ export default function LoginPage() {
         }
     }
     return (
-        <div className="flex min-h-screen items-center justify-center bg-gradient-to-br from-zinc-100 via-white to-amber-50 p-4 dark:from-zinc-950 dark:via-zinc-900 dark:to-zinc-950">
+        <div className="flex min-h-screen items-center justify-center bg-linear-to-br from-zinc-100 via-white to-amber-50 p-4 dark:from-zinc-950 dark:via-zinc-900 dark:to-zinc-950">
             <motion.div
                 initial={{ opacity: 0, y: 12 }}
                 animate={{ opacity: 1, y: 0 }}
@@ -57,7 +57,7 @@ export default function LoginPage() {
                         </div>
                     </CardHeader>
                     <CardContent>
-                        <from onSubmit={onSubmit} className="space-y-4">
+                        <form onSubmit={onSubmit} className="space-y-4">
                             <div className="space-y-2">
                                 <Label htmlFor="email">Email</Label>
                                 <Input
@@ -80,7 +80,16 @@ export default function LoginPage() {
                                     required
                                 />
                             </div>
-                        </from>
+                            {error && (
+                                <p className="text-sm text-red-600 dark:text-red-400">{error}</p>
+                            )}
+                            <Button type="submit" className="w-full" disabled={loading}>
+                                {loading ? "Signing inn..." : "Sign in"}
+                            </Button>
+                            <p className="text-center text-xs text-zinc-500">
+                                Demo seed: admin@hospitality.group / your DEMO_ADMIN_PASSWORD
+                            </p>
+                        </form>
                     </CardContent>
                 </Card>
             </motion.div>
