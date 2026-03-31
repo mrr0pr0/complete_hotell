@@ -84,7 +84,7 @@ export default function LoginPage() {
                                 <p className="text-sm text-red-600 dark:text-red-400">{error}</p>
                             )}
                             <Button type="submit" className="w-full" disabled={loading}>
-                                {loading ? "Signing inn..." : "Sign in"}
+                                {loading ? "Signing in..." : "Sign in"}
                             </Button>
                             <p className="text-center text-xs text-zinc-500">
                                 Demo seed: admin@hospitality.group / your DEMO_ADMIN_PASSWORD
