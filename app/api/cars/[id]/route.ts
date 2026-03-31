@@ -67,11 +67,11 @@ export async function PATCH(req: Request, ctx: Ctx) {
 }
 
 export async function DELETE(_req: Request, ctx: Ctx) {
-    const { session, response } = await requireAuth();
-    if (response) return response;
-    void session;
-    const { id } = await ctx.params;
-    const [row] = await db.delete(cars).where(eq(cars.id, id)).returning();
-    if (!row) return NextResponse.json({ error: "Not found" }, {status: 404});
-    return NextResponse.json({ ok: true })
+	const { session, response } = await requireAuth();
+	if (response) return response;
+	void session;
+	const { id } = await ctx.params;
+	const [row] = await db.delete(cars).where(eq(cars.id, id)).returning();
+	if (!row) return NextResponse.json({ error: 'Not found' }, { status: 404 });
+	return NextResponse.json({ ok: true });
 }
