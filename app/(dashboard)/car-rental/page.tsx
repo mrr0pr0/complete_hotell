@@ -1,5 +1,5 @@
-import { CarRentalPage } from "@/components/cars/car-rental-page";
+import { CarRentalPage } from '@/components/cars/car-rental-page';
 
 export default function Page() {
-  return <CarRentalPage />;
+	return <CarRentalPage />;
 }

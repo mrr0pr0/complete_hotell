@@ -1,5 +1,5 @@
-import { HotelPage } from "@/components/hotel/hotel-page";
+import { HotelPage } from '@/components/hotel/hotel-page';
 
 export default function Page() {
-  return <HotelPage />;
+	return <HotelPage />;
 }

@@ -1,5 +1,5 @@
-import { FinancePage } from "@/components/finance/finance-page";
+import { FinancePage } from '@/components/finance/finance-page';
 
 export default function Page() {
-  return <FinancePage />;
+	return <FinancePage />;
 }

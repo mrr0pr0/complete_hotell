@@ -1,5 +1,5 @@
-import { StaffPage } from "@/components/staff/staff-page";
+import { StaffPage } from '@/components/staff/staff-page';
 
 export default function Page() {
-  return <StaffPage />;
+	return <StaffPage />;
 }
